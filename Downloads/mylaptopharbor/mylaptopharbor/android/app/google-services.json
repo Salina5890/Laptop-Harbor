@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "879695809036",
+    "project_id": "mylaptop-1bf6b",
+    "storage_bucket": "mylaptop-1bf6b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:879695809036:android:a326ed1a50213300127c29",
+        "android_client_info": {
+          "package_name": "com.example.mylaptopharbor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDE1JtNZBAneO3vNMnldI3KWjnz9G3PEso"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
