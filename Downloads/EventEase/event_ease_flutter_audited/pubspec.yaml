@@ -1,0 +1,59 @@
+name: event_ease
+description: "EventEase — curated event discovery, ticketing & management."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State management & reactive navigation (mirrors React Context + useState)
+  get: ^4.6.6
+  # Fonts: Libre Baskerville (serif display) + Inter (body) — clean,
+  # professional typography
+  google_fonts: ^6.2.1
+  # Date formatting
+  intl: ^0.19.0
+  # Declarative entrance/interaction animations (mirrors framer-motion/motion)
+  flutter_animate: ^4.5.2
+  # Local persistence (mirrors localStorage-backed mock data service)
+  shared_preferences: ^2.3.3
+  # Celebratory confetti burst on registration confirmation (mirrors canvas-confetti)
+  confetti: ^0.8.0
+  # Icon set matching the source app's lucide-react icons
+  lucide_icons_flutter: ^3.0.10
+  # mailto:/tel: links for organizer contact actions
+  url_launcher: ^6.3.1
+  # Real, scannable QR code rendering for the digital ticket pass
+  qr_flutter: ^4.1.0
+  # Image picker for avatar selection
+  image_picker: ^1.0.4
+  firebase_core: ^4.13.0
+  firebase_auth: ^6.5.7
+  cloud_firestore: ^6.8.0
+  mobile_scanner: ^7.4.0
+  screenshot: ^3.0.0
+  path_provider: ^2.1.6
+  share_plus: ^13.3.0
+  pdf: ^3.13.0
+  # PNG -> JPEG re-encoding for the QR pass "Download as JPG" option
+  image: ^4.9.1
+  # Zip encoding for the hand-rolled .xlsx export (the `excel` package caps
+  # xml at <7.0.0, which conflicts with pdf's xml ^7.0.1 requirement).
+  archive: ^4.0.9
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

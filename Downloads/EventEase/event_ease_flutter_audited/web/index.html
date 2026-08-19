@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="EventEase — curated event discovery, ticketing &amp; management.">
+  <!-- Mobile viewport: lock to 390px (iPhone 14 logical width) -->
+  <meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- iOS PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EventEase">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>EventEase</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #1a1a2e;
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #E5E0D5;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* On desktop browsers, render the app as a 390×844 mobile frame */
+    @media (min-width: 500px) {
+      body {
+        background: #1C1917;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      #flutter-target {
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        position: relative;
+        border-radius: 44px;
+        box-shadow:
+          0 0 0 10px #2a2a2a,
+          0 0 0 12px #3a3a3a,
+          0 40px 120px rgba(0,0,0,0.8),
+          0 20px 60px rgba(0,0,0,0.5);
+        flex-shrink: 0;
+      }
+    }
+
+    /* On actual mobile: fill the full screen */
+    @media (max-width: 499px) {
+      body {
+        background: #FAF8F2;
+      }
+
+      #flutter-target {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+      }
+    }
+
+    /* Loading shimmer while Flutter initializes */
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FAF8F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      border-radius: inherit;
+      z-index: 9999;
+      transition: opacity 0.4s ease;
+    }
+
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ee-logo-loader {
+      width: 56px;
+      height: 56px;
+      background: #163327;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    .ee-logo-loader svg {
+      width: 32px;
+      height: 32px;
+      fill: #F6F3EA;
+    }
+
+    .ee-loading-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #78716C;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.92); opacity: 0.75; }
+    }
+  </style>
+</head>
+<body>
+  <div id="flutter-target">
+    <div id="loading-overlay">
+      <div class="ee-logo-loader">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM17 13H13V17H11V13H7V11H11V7H13V11H17V13Z"/>
+        </svg>
+      </div>
+      <span class="ee-loading-text">EventEase</span>
+    </div>
+  </div>
+
+  <script>
+    // Hide loading overlay once Flutter renders
+    window.addEventListener('flutter-first-frame', function() {
+      var overlay = document.getElementById('loading-overlay');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        setTimeout(function() { overlay.remove(); }, 500);
+      }
+    });
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
